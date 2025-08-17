@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz do Folclore Brasileiro - Direto Pra Sala</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .credits {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            margin-top: 15px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .folklore-importance {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .folklore-importance h3 {
+            color: #8b4513;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        
+        .folklore-importance p {
+            color: #5d4e37;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .safety-info {
+            background: #e6fffa;
+            border: 2px solid #4fd1c7;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .safety-info h4 {
+            color: #234e52;
+            margin-bottom: 10px;
+        }
+        
+        .safety-info p {
+            color: #2d3748;
+            font-size: 1rem;
+        }
+        
+        .quiz-container {
+            display: none;
+        }
+        
+        .question-counter {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2d3748;
+        }
+        
+        .question-card {
+            background: #f7fafc;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 3px solid #e2e8f0;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .option.correct {
+            background: #c6f6d5;
+            border-color: #48bb78;
+            color: #22543d;
+        }
+        
+        .option.incorrect {
+            background: #fed7d7;
+            border-color: #f56565;
+            color: #742a2a;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #48bb78;
+        }
+        
+        .feedback.incorrect {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #f56565;
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(72, 187, 120, 0.4);
+        }
+        
+        .results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .score.excellent {
+            color: #48bb78;
+        }
+        
+        .score.good {
+            color: #ed8936;
+        }
+        
+        .score.needs-improvement {
+            color: #f56565;
+        }
+        
+        .share-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        
+        .share-section h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+        }
+        
+        .social-info {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .social-info h4 {
+            margin-bottom: 10px;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(237, 137, 54, 0.4);
+        }
+        
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-card {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .section-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-card h3 {
+            color: #2d3748;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .section-card p {
+            color: #718096;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .section-description {
+            color: #4a5568;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🎭 Quiz do Folclore Brasileiro</h1>
+            <p class="subtitle">Descubra as riquezas da nossa cultura popular!</p>
+            <div class="credits">
+                <strong>📚 Atividade criada pelo @diretoprasala</strong><br>
+                Para professoras e crianças explorarem juntas nossa cultura
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="intro-section" id="introSection">
+                <div class="folklore-importance">
+                    <h3>🌟 O que é Folclore?</h3>
+                    <p>O folclore é o conjunto de tradições, lendas, danças, músicas, brincadeiras e saberes populares que passam de geração em geração. É a alma do nosso povo brasileiro, rica em diversidade e cheia de ensinamentos que nos conectam com nossas raízes e identidade cultural!</p>
+                </div>
+                
+                <div class="safety-info">
+                    <h4>🔒 Ambiente Seguro</h4>
+                    <p>Este jogo é 100% seguro! Não pedimos nenhum dado pessoal e você pode jogar tranquilamente.</p>
+                </div>
+                
+                <h2 style="text-align: center; margin: 30px 0; color: #2d3748;">🎯 Escolha sua Aventura no Folclore!</h2>
+                <div class="sections-grid">
+                    <div class="section-card" onclick="selectSection('lendas')">
+                        <div class="section-icon">🧜‍♀️</div>
+                        <h3>Lendas Brasileiras</h3>
+                        <p>Descubra os mistérios das nossas lendas</p>
+                    </div>
+                    <div class="section-card" onclick="selectSection('travaLinguas')">
+                        <div class="section-icon">🗣️</div>
+                        <h3>Trava-Línguas</h3>
+                        <p>Desafie sua pronúncia com diversão</p>
+                    </div>
+                    <div class="section-card" onclick="selectSection('adivinhas')">
+                        <div class="section-icon">🤔</div>
+                        <h3>Adivinhas Populares</h3>
+                        <p>Exercite seu raciocínio com charadas</p>
+                    </div>
+                    <div class="section-card" onclick="selectSection('dancas')">
+                        <div class="section-icon">💃</div>
+                        <h3>Danças Folclóricas</h3>
+                        <p>Conheça nossos ritmos tradicionais</p>
+                    </div>
+                    <div class="section-card" onclick="selectSection('festas')">
+                        <div class="section-icon">🎉</div>
+                        <h3>Festas Folclóricas</h3>
+                        <p>Celebre nossas tradições populares</p>
+                    </div>
+                    <div class="section-card" onclick="selectSection('curiosidades')">
+                        <div class="section-icon">🌎</div>
+                        <h3>Curiosidades Regionais</h3>
+                        <p>Explore o folclore de cada região</p>
+                    </div>
+                </div>
+                
+                <div class="share-section">
+                    <h3>📢 Compartilhe o Conhecimento!</h3>
+                    <p>Gostou do jogo? Compartilhe com suas amigas professoras e ajude a espalhar nossa cultura!</p>
+                    <div class="social-info">
+                        <h4>📱 Siga o @diretoprasala</h4>
+                        <p>Mais atividades educativas e recursos para sua sala de aula!</p>
+                    </div>
+                </div>
+            </div>
+            
+
+            
+            <div class="quiz-container" id="quizContainer">
+                <div class="section-header" id="sectionHeader"></div>
+                <div class="question-counter" id="questionCounter"></div>
+                <div class="question-card">
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                    <div class="feedback" id="feedback"></div>
+                    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Próxima Pergunta →</button>
+                </div>
+                <button class="restart-btn" onclick="restartQuiz()" style="margin-top: 20px;">← Escolher Outro Tema</button>
+            </div>
+            
+            <div class="results" id="resultsSection">
+                <h2>🎉 Quiz Concluído!</h2>
+                <div class="score" id="finalScore"></div>
+                <div id="scoreMessage"></div>
+                
+                <div class="share-section">
+                    <h3>🎯 Missão Cumprida!</h3>
+                    <p>Você acabou de mergulhar na riqueza do folclore brasileiro! Compartilhe este conhecimento e inspire outras pessoas a valorizar nossa cultura.</p>
+                    <div class="social-info">
+                        <h4>📚 Continue Aprendendo</h4>
+                        <p>Siga o @diretoprasala para mais atividades culturais e educativas!</p>
+                    </div>
+                </div>
+                
+                <button class="restart-btn" onclick="restartQuiz()">🔄 Jogar Novamente</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sections = {
+            lendas: {
+                title: "🧜‍♀️ Lendas Brasileiras",
+                questions: [
+                    {
+                        question: "Qual lenda brasileira conta a história de uma sereia que protege os rios da Amazônia?",
+                        options: ["Cuca", "Iara", "Mula sem Cabeça", "Boitatá"],
+                        correct: 1,
+                        explanation: "A Iara é a lenda da sereia dos rios amazônicos, que encanta os pescadores com seu canto melodioso!"
+                    },
+                    {
+                        question: "Qual personagem do folclore brasileiro é conhecido por ter os pés virados para trás?",
+                        options: ["Saci-Pererê", "Curupira", "Lobisomem", "Caipora"],
+                        correct: 1,
+                        explanation: "O Curupira é o protetor das florestas e tem os pés virados para confundir os caçadores que perseguem os animais!"
+                    },
+                    {
+                        question: "Segundo a lenda, o que acontece com quem olha diretamente nos olhos do Boitatá?",
+                        options: ["Vira pedra", "Perde a voz", "Fica cego", "Esquece tudo"],
+                        correct: 2,
+                        explanation: "O Boitatá é uma cobra de fogo que protege as matas. Quem olha em seus olhos flamejantes fica cego!"
+                    },
+                    {
+                        question: "Qual lenda explica o surgimento da mandioca?",
+                        options: ["Lenda da Vitória-régia", "Lenda de Mani", "Lenda do Açaí", "Lenda do Guaraná"],
+                        correct: 1,
+                        explanation: "A lenda de Mani conta sobre uma indiazinha que morreu e de seu túmulo nasceu a primeira mandioca!"
+                    },
+                    {
+                        question: "O Saci-Pererê usa qual peça de roupa característica?",
+                        options: ["Chapéu de palha", "Boné azul", "Gorro vermelho", "Turbante verde"],
+                        correct: 2,
+                        explanation: "O Saci usa um gorro vermelho mágico que lhe dá poderes especiais para fazer travessuras!"
+                    }
+                ]
+            },
+            travaLinguas: {
+                title: "🗣️ Trava-Línguas",
+                questions: [
+                    {
+                        question: "Complete o trava-língua: 'O rato roeu a roupa do rei de...'",
+                        options: ["Roraima", "Roma", "Rio", "Rondônia"],
+                        correct: 1,
+                        explanation: "O rato roeu a roupa do rei de Roma! Este é um dos trava-línguas mais famosos do Brasil!"
+                    },
+                    {
+                        question: "Complete: 'Três pratos de trigo para três tigres...'",
+                        options: ["Travessos", "Tranquilos", "Tristes", "Tremendos"],
+                        correct: 2,
+                        explanation: "Três pratos de trigo para três tigres tristes! Um clássico que exercita a pronúncia do 'tr'!"
+                    },
+                    {
+                        question: "Complete: 'A aranha arranha a jarra, a jarra arranha...'",
+                        options: ["A aranha", "O armário", "A árvore", "A água"],
+                        correct: 0,
+                        explanation: "A aranha arranha a jarra, a jarra arranha a aranha! Perfeito para treinar o som do 'rr'!"
+                    },
+                    {
+                        question: "Complete: 'Doce mais doce. Qual é o doce mais doce...'",
+                        options: ["Que o doce de coco", "Que o doce de batata-doce", "Que o doce de leite", "Que o doce de mamão"],
+                        correct: 1,
+                        explanation: "Doce mais doce. Qual é o doce mais doce que o doce de batata-doce! Um trava-língua delicioso!"
+                    },
+                    {
+                        question: "Complete: 'Sabia que a mãe do sabiá não sabia...'",
+                        options: ["Que o sabiá sabia cantar", "Que o sabiá sabia voar", "Que o sabiá sabia assobiar", "Que o sabiá sabia nadar"],
+                        correct: 2,
+                        explanation: "Sabia que a mãe do sabiá não sabia que o sabiá sabia assobiar? Um clássico que brinca com 'sabia' e 'sabiá'!"
+                    }
+                ]
+            },
+            adivinhas: {
+                title: "🤔 Adivinhas Populares",
+                questions: [
+                    {
+                        question: "O que é que tem coroa, mas não é rei, tem escama, mas não é peixe?",
+                        options: ["Coco", "Abacaxi", "Milho", "Caju"],
+                        correct: 1,
+                        explanation: "É o abacaxi! Ele tem 'coroa' (as folhas no topo) e 'escama' (a casca rugosa)!"
+                    },
+                    {
+                        question: "O que é que quanto mais se tira, maior fica?",
+                        options: ["Dívida", "Buraco", "Fome", "Sede"],
+                        correct: 1,
+                        explanation: "É o buraco! Quanto mais terra você tira, maior ele fica!"
+                    },
+                    {
+                        question: "O que é que nasce grande e morre pequeno?",
+                        options: ["Lápis", "Vela", "Sabonete", "Todas as anteriores"],
+                        correct: 3,
+                        explanation: "Todas as anteriores! O lápis, a vela e o sabonete nascem grandes e vão diminuindo com o uso!"
+                    },
+                    {
+                        question: "O que é que tem dentes mas não morde?",
+                        options: ["Serrote", "Todas as anteriores", "Pente", "Alho"],
+                        correct: 1,
+                        explanation: "Todas as anteriores! O serrote, o pente e o alho têm 'dentes' mas não mordem!"
+                    },
+                    {
+                        question: "O que é que sobe quando a chuva desce?",
+                        options: ["Temperatura", "Humor", "Guarda-chuva", "Preço"],
+                        correct: 2,
+                        explanation: "É o guarda-chuva! Quando chove (a chuva desce), abrimos o guarda-chuva (ele sobe)!"
+                    }
+                ]
+            },
+            dancas: {
+                title: "💃 Danças Folclóricas",
+                questions: [
+                    {
+                        question: "Qual dança folclórica é típica da região Nordeste e simula uma luta entre um boi e vaqueiros?",
+                        options: ["Frevo", "Bumba meu Boi", "Maracatu", "Xaxado"],
+                        correct: 1,
+                        explanation: "O Bumba meu Boi é uma das manifestações mais ricas do folclore nordestino, misturando dança, música e teatro!"
+                    },
+                    {
+                        question: "Qual dança é característica das festas juninas e dançada em pares?",
+                        options: ["Catira", "Quadrilha", "Fandango", "Baião"],
+                        correct: 1,
+                        explanation: "A Quadrilha é a dança tradicional das festas juninas, dançada em pares com comandos do marcador!"
+                    },
+                    {
+                        question: "Qual dança folclórica gaúcha é dançada com sapateado?",
+                        options: ["Vaneira", "Chamamé", "Fandango", "Milonga"],
+                        correct: 2,
+                        explanation: "O Fandango gaúcho é caracterizado pelo sapateado forte e ritmado dos dançarinos!"
+                    },
+                    {
+                        question: "Qual dança folclórica é feita com bastões e representa uma batalha?",
+                        options: ["Congada", "Moçambique", "Reisado", "Maculelê"],
+                        correct: 3,
+                        explanation: "O Maculelê é uma dança-luta afro-brasileira feita com bastões, representando uma batalha ancestral!"
+                    },
+                    {
+                        question: "Qual dança é típica da região Norte e imita os movimentos dos peixes?",
+                        options: ["Siriri", "Carimbó", "Cururu", "Lundu"],
+                        correct: 1,
+                        explanation: "O Carimbó é uma dança paraense que imita os movimentos dos peixes e é dançada descalço na areia!"
+                    }
+                ]
+            },
+            festas: {
+                title: "🎉 Festas Folclóricas",
+                questions: [
+                    {
+                        question: "Qual festa popular acontece em junho e homenageia santos católicos?",
+                        options: ["Carnaval", "Festa Junina", "Círio de Nazaré", "Oktoberfest"],
+                        correct: 1,
+                        explanation: "As Festas Juninas homenageiam Santo Antônio, São João e São Pedro, com quadrilhas, fogueiras e comidas típicas!"
+                    },
+                    {
+                        question: "Qual é o personagem mais famoso do Carnaval brasileiro?",
+                        options: ["Pierrot", "Rei Momo", "Colombina", "Arlequim"],
+                        correct: 1,
+                        explanation: "O Rei Momo é o personagem que simboliza o Carnaval brasileiro, representando a alegria e a festa!"
+                    },
+                    {
+                        question: "Qual festa religiosa é considerada o maior evento católico do Brasil?",
+                        options: ["Festa do Divino", "Festa de Iemanjá", "Círio de Nazaré", "Congada"],
+                        correct: 2,
+                        explanation: "O Círio de Nazaré, em Belém do Pará, reúne mais de 2 milhões de pessoas em procissão!"
+                    },
+                    {
+                        question: "Qual festa popular celebra a cultura alemã no Sul do Brasil?",
+                        options: ["Festa da Uva", "Oktoberfest", "Festa Pomerana", "Kerb"],
+                        correct: 1,
+                        explanation: "A Oktoberfest de Blumenau é a maior festa alemã das Américas, celebrando a cultura germânica!"
+                    },
+                    {
+                        question: "Qual festa nordestina celebra os Reis Magos?",
+                        options: ["Bumba meu Boi", "Maracatu", "Reisado", "Frevo"],
+                        correct: 2,
+                        explanation: "O Reisado é uma festa natalina que celebra os Reis Magos com danças, músicas e representações teatrais!"
+                    }
+                ]
+            },
+            curiosidades: {
+                title: "🌎 Curiosidades Regionais",
+                questions: [
+                    {
+                        question: "Qual região brasileira é conhecida pela lenda do Mapinguari?",
+                        options: ["Norte", "Nordeste", "Centro-Oeste", "Sul"],
+                        correct: 0,
+                        explanation: "O Mapinguari é uma lenda da região Norte, especialmente da Amazônia, sobre uma criatura gigante da floresta!"
+                    },
+                    {
+                        question: "Em qual região é mais comum encontrar a lenda do Lobisomem?",
+                        options: ["Norte", "Nordeste", "Sudeste", "Sul"],
+                        correct: 3,
+                        explanation: "A lenda do Lobisomem é muito forte na região Sul, especialmente no Rio Grande do Sul, trazida pelos colonizadores europeus!"
+                    },
+                    {
+                        question: "Qual região brasileira tem forte influência da cultura africana em seu folclore?",
+                        options: ["Sul", "Norte", "Nordeste", "Centro-Oeste"],
+                        correct: 2,
+                        explanation: "O Nordeste tem forte influência africana, com manifestações como Maracatu, Afoxé e Candomblé!"
+                    },
+                    {
+                        question: "Qual região é conhecida pelas lendas do Anhangá e do Boiúna?",
+                        options: ["Norte", "Nordeste", "Sudeste", "Centro-Oeste"],
+                        correct: 0,
+                        explanation: "A região Norte, especialmente da Amazônia, é rica em lendas indígenas como Anhangá e Boiúna!"
+                    },
+                    {
+                        question: "Em qual região o folclore mistura tradições indígenas, africanas e europeias de forma mais equilibrada?",
+                        options: ["Sudeste", "Centro-Oeste", "Norte", "Todas as regiões"],
+                        correct: 3,
+                        explanation: "Todas as regiões brasileiras misturam essas três culturas, cada uma com suas particularidades e riquezas!"
+                    }
+                ]
+            }
+        };
+        
+        let currentSection = '';
+        let currentQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+        let totalScore = 0;
+        let completedSections = [];
+        let sectionScores = {};
+        
+
+        
+        function selectSection(sectionKey) {
+            // Check if section already completed
+            if (completedSections.includes(sectionKey)) {
+                alert('Você já completou esta seção! Escolha outra categoria.');
+                return;
+            }
+            
+            currentSection = sectionKey;
+            currentQuestions = sections[sectionKey].questions;
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            // Hide all sections first
+            document.getElementById('introSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            
+            // Update section header
+            const sectionHeader = document.getElementById('sectionHeader');
+            sectionHeader.innerHTML = `
+                <div class="section-title">${sections[sectionKey].title}</div>
+                <div class="section-description">Teste seus conhecimentos nesta categoria!</div>
+            `;
+            
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            const question = currentQuestions[currentQuestion];
+            document.getElementById('questionCounter').textContent = `Pergunta ${currentQuestion + 1} de ${currentQuestions.length}`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            answered = false;
+        }
+        
+        function selectOption(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = currentQuestions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+            
+            options.forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    option.classList.add('incorrect');
+                }
+                option.style.pointerEvents = 'none';
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <div style="font-size: 1.5rem; margin-bottom: 10px;">🎉 Parabéns!</div>
+                    <div>${question.explanation}</div>
+                `;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <div style="font-size: 1.5rem; margin-bottom: 10px;">😅 Poxa, não foi dessa vez!</div>
+                    <div><strong>Resposta correta:</strong> ${question.options[question.correct]}</div>
+                    <div style="margin-top: 10px;">${question.explanation}</div>
+                `;
+            }
+            
+            feedback.style.display = 'block';
+            
+            if (currentQuestion < currentQuestions.length - 1) {
+                document.getElementById('nextBtn').style.display = 'inline-block';
+            } else {
+                setTimeout(showResults, 2000);
+            }
+        }
+        
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+        
+        function showResults() {
+            // Only add to completed sections if not already there
+            if (!completedSections.includes(currentSection)) {
+                sectionScores[currentSection] = score;
+                completedSections.push(currentSection);
+                totalScore += score;
+            }
+            
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            const finalScore = document.getElementById('finalScore');
+            const scoreMessage = document.getElementById('scoreMessage');
+            
+            // Show section score and total progress
+            const totalPossible = completedSections.length * 5;
+            finalScore.textContent = `${score}/5 (Total: ${totalScore}/${totalPossible})`;
+            
+            const percentage = (score / currentQuestions.length) * 100;
+            const totalPercentage = (totalScore / totalPossible) * 100;
+            
+            let message = '';
+            if (percentage >= 80) {
+                finalScore.className = 'score excellent';
+                message = `<h3>🌟 Excelente nesta seção!</h3>`;
+            } else if (percentage >= 60) {
+                finalScore.className = 'score good';
+                message = `<h3>👏 Muito bom nesta seção!</h3>`;
+            } else {
+                finalScore.className = 'score needs-improvement';
+                message = `<h3>📚 Continue praticando!</h3>`;
+            }
+            
+            // Check if all sections completed
+            if (completedSections.length === 6) {
+                message += `
+                    <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); border-radius: 15px; color: #744210;">
+                        <h2>🏆 PARABÉNS! QUIZ COMPLETO!</h2>
+                        <p style="font-size: 1.5rem; margin: 10px 0;"><strong>Pontuação Final: ${totalScore}/30</strong></p>
+                        <p>Você explorou todo o folclore brasileiro! ${totalPercentage >= 80 ? 'Você é um expert em cultura brasileira!' : totalPercentage >= 60 ? 'Você tem um ótimo conhecimento!' : 'Continue explorando nossa rica cultura!'}</p>
+                    </div>
+                `;
+            } else {
+                // Suggest next section
+                const availableSections = Object.keys(sections).filter(key => !completedSections.includes(key));
+                if (availableSections.length > 0) {
+                    const nextSection = availableSections[0];
+                    const nextSectionTitle = sections[nextSection].title;
+                    
+                    message += `
+                        <p>Seções completadas: ${completedSections.length}/6. Continue explorando!</p>
+                        <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%); border-radius: 15px; border: 2px solid #4fd1c7;">
+                            <h4 style="color: #234e52; margin-bottom: 10px;">🎯 Próxima Aventura Sugerida:</h4>
+                            <p style="color: #2d3748; font-size: 1.1rem; margin-bottom: 15px;"><strong>${nextSectionTitle}</strong></p>
+                            <button id="nextSectionBtn" data-section="${nextSection}" style="background: linear-gradient(135deg, #4fd1c7 0%, #38b2ac 100%); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.3s ease;">Começar Agora! →</button>
+                        </div>
+                    `;
+                    
+                    // Add event listener after setting innerHTML
+                    setTimeout(() => {
+                        const nextBtn = document.getElementById('nextSectionBtn');
+                        if (nextBtn) {
+                            nextBtn.addEventListener('click', () => {
+                                selectSection(nextBtn.getAttribute('data-section'));
+                            });
+                            nextBtn.addEventListener('mouseover', () => {
+                                nextBtn.style.transform = 'translateY(-2px)';
+                                nextBtn.style.boxShadow = '0 8px 25px rgba(79, 209, 199, 0.4)';
+                            });
+                            nextBtn.addEventListener('mouseout', () => {
+                                nextBtn.style.transform = 'translateY(0)';
+                                nextBtn.style.boxShadow = 'none';
+                            });
+                        }
+                    }, 100);
+                }
+            }
+            
+            scoreMessage.innerHTML = message;
+        }
+        
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            
+            // Hide all sections first
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('introSection').style.display = 'block';
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97059febf10ecb1f',t:'MTc1NTM5NjUxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
